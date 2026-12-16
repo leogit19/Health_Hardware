@@ -1,0 +1,14 @@
+<div class="card">
+    <h2>Setări Diagnostic</h2>
+    
+    <label>Durată Benchmark (ms):</label><br>
+    <input type="number" id="cfg-duration" value="200" min="10" max="5000" /><br><br>
+
+    <label><input type="checkbox" id="cfg-gpu" checked /> Scanare GPU</label><br>
+    <label><input type="checkbox" id="cfg-ram" checked /> Scanare RAM</label><br>
+    <label><input type="checkbox" id="cfg-disks" checked /> Scanare Discuri</label><br><br>
+
+    <button onclick="trimiteConfiguratie()">Trimite Configurația (POST)</button>
+    
+    <p id="post-status" style="margin-top: 10px; font-weight: bold;"></p>
+</div>
