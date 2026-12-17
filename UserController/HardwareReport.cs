@@ -4,7 +4,7 @@ namespace UserController
     public class HardwareReport
     {
         public string MachineName { get; set; } = System.Environment.MachineName;
-        public System.DateTime ScanDate { get; set; } = System.DateTime.UtcNow;
+        public System.DateTime ScanDate { get; set; } = System.DateTime.Now;
         public BatteryInfo Battery { get; set; } = new();
         public RamInfo Ram { get; set; } = new();
         public List<DiskInfo> Disks { get; set; } = new();

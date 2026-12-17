@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnostic Hardware Complet</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --border: #334155;
+            --text: #f8fafc;
+            --subtext: #94a3b8;
+            --accent: #38bdf8;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+        }
+
+        h1 { margin: 0; font-size: 1.8rem; color: var(--accent); }
+        .sys-info { color: var(--subtext); font-size: 0.9rem; margin-top: 4px; }
+
+        button {
+            background-color: var(--accent);
+            color: #0f172a;
+            font-weight: 600;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        button:hover { opacity: 0.9; }
+
+        #loader {
+            text-align: center;
+            padding: 40px;
+            font-size: 1.2rem;
+            color: var(--accent);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            font-size: 1.15rem;
+            color: var(--accent);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 8px 0;
+            font-size: 0.92rem;
+        }
+        .item span { color: var(--subtext); }
+
+        .badge {
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        .badge-ok { background-color: rgba(34, 197, 94, 0.2); color: var(--success); }
+        .badge-err { background-color: rgba(239, 68, 68, 0.2); color: var(--danger); }
+        .badge-warn { background-color: rgba(245, 158, 11, 0.2); color: var(--warning); }
+
+        .progress-bar {
+            width: 100%;
+            background-color: var(--border);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 6px 0 14px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background-color: var(--accent);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .sub-block {
+            background-color: rgba(15, 23, 42, 0.4);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 10px;
+            margin-top: 10px;
+        }
+        .sub-block-title {
+            font-weight: bold;
+            font-size: 0.88rem;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <h1>Diagnostic Hardware System</h1>
+                <div class="sys-info">
+                    Sistem: <strong id="sys-machine" style="color:var(--text);">-</strong> | 
+                    Data Scanarii: <strong id="sys-date" style="color:var(--text);">-</strong>
+                </div>
+            </div>
+            <button onclick="loadDiagnostics()">Efectueaza Diagnostic</button>
+        </header>
+
+        <div id="loader">Se colecteaza datele de la senzori si se ruleaza benchmark-ul...</div>
+
+        <div class="grid" id="content" style="display: none;">
+            
+            <!-- PROCESOR (CPU) -->
+            <div class="card">
+                <h2>Procesor (CPU) <span id="cpu-status-badge"></span></h2>
+                <div class="item"><span>Nume:</span><strong id="cpu-name">-</strong></div>
+                <div class="item"><span>Încarcare actuala:</span><strong id="cpu-load">-</strong></div>
+                <div class="progress-bar"><div class="progress-fill" id="cpu-load-bar"></div></div>
+                <div class="item"><span>Nuclee / Fire de executie:</span><strong id="cpu-cores">-</strong></div>
+                <div class="item"><span>Frecventa Maxima:</span><strong id="cpu-clock">-</strong></div>
+                <div class="item"><span>Memorie Cache L3:</span><strong id="cpu-l3">-</strong></div>
+                <div class="item"><span>Scor Single-Core:</span><strong id="cpu-sc">-</strong></div>
+                <div class="item"><span>Scor Multi-Core:</span><strong id="cpu-mc">-</strong></div>
+                <div class="item"><span>Categorie Performanta:</span><strong id="cpu-tier">-</strong></div>
+                <div class="item"><span>Stare Diagnostic:</span><strong id="cpu-status">-</strong></div>
+            </div>
+
+            <!-- MEMORIE RAM -->
+            <div class="card">
+                <h2>Memorie RAM <span id="ram-status-badge"></span></h2>
+                <div class="item"><span>Utilizare Memorie:</span><strong id="ram-usage-text">-</strong></div>
+                <div class="progress-bar"><div class="progress-fill" id="ram-usage-bar"></div></div>
+                <div class="item"><span>Capacitate Totala:</span><strong id="ram-total">-</strong></div>
+                <div class="item"><span>Memorie Utilizata:</span><strong id="ram-used">-</strong></div>
+                <div class="item"><span>Memorie Libera:</span><strong id="ram-free">-</strong></div>
+                <div class="item"><span>Stare Generala RAM:</span><strong id="ram-health-status">-</strong></div>
+                <div class="item"><span>Placute Detectate:</span><strong id="ram-modules-count">-</strong></div>
+                <div id="ram-modules-container"></div>
+            </div>
+
+            <!-- STOCARE (DISCURI) -->
+            <div class="card">
+                <h2>Discuri de Stocare</h2>
+                <div id="disks-container"></div>
+            </div>
+
+            <!-- PLACI VIDEO (GPU) -->
+            <div class="card">
+                <h2>Placi Video (GPU)</h2>
+                <div id="gpus-container"></div>
+            </div>
+
+            <!-- PLACA DE BAZA -->
+            <div class="card">
+                <h2>Placă de Baza <span id="mb-status-badge"></span></h2>
+                <div class="item"><span>Producator:</span><strong id="mb-vendor">-</strong></div>
+                <div class="item"><span>Model Produs:</span><strong id="mb-product">-</strong></div>
+                <div class="item"><span>Numar Serie:</span><strong id="mb-serial">-</strong></div>
+                <div class="item"><span>Stare:</span><strong id="mb-status">-</strong></div>
+            </div>
+
+            <!-- BATERIE -->
+            <div class="card">
+                <h2>Baterie Sistem</h2>
+                <div id="battery-content"></div>
+            </div>
+
+            <!-- RETEA & CONECTIVITATE -->
+            <div class="card">
+                <h2>Retea & Conectivitate</h2>
+                
+                <div class="sub-block">
+                    <div class="sub-block-title">Modul Wi-Fi</div>
+                    <div class="item"><span>Nume Adaptat:</span><strong id="wifi-name">-</strong></div>
+                    <div class="item"><span>Tehnologie:</span><strong id="wifi-tech">-</strong></div>
+                    <div class="item"><span>Stare:</span><strong id="wifi-status">-</strong></div>
+                </div>
+
+                <div class="sub-block">
+                    <div class="sub-block-title">Modul Bluetooth</div>
+                    <div class="item"><span>Nume Dispozitiv:</span><strong id="bt-name">-</strong></div>
+                    <div class="item"><span>Tehnologie:</span><strong id="bt-tech">-</strong></div>
+                    <div class="item"><span>Stare:</span><strong id="bt-status">-</strong></div>
+                </div>
+            </div>
+
+            <!-- SYSTEM COOLING / VENTILATOARE -->
+            <div class="card">
+                <h2>Sistem de Racire</h2>
+                <div id="fans-container"></div>
+            </div>
+
+            <!-- BIOS & CMOS -->
+            <div class="card">
+                <h2>BIOS & Baterie CMOS</h2>
+                <div class="item"><span>Producator BIOS:</span><strong id="bios-vendor">-</strong></div>
+                <div class="item"><span>Versiune BIOS:</span><strong id="bios-ver">-</strong></div>
+                <div class="item"><span>Stare CMOS:</span><strong id="cmos-status">-</strong></div>
+                <div class="item"><span>Nivel Baterie CMOS:</span><strong id="cmos-bat-status">-</strong></div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        async function loadDiagnostics() {
+            document.getElementById('loader').style.display = 'block';
+            document.getElementById('content').style.display = 'none';
+
+            try {
+                const response = await fetch('/api/Diagnostic');
+                if (!response.ok) throw new Error(`Eroare HTTP: ${response.status}`);
+                
+                const data = await response.json();
+                renderReport(data);
+
+                document.getElementById('loader').style.display = 'none';
+                document.getElementById('content').style.display = 'grid';
+            } catch (err) {
+                document.getElementById('loader').innerHTML = `<span style="color:var(--danger)">Eroare la încărcarea datelor: ${err.message}</span>`;
+            }
+        }
+
+        function renderReport(data) {
+            // Meta Info
+            document.getElementById('sys-machine').innerText = data.machineName;
+            document.getElementById('sys-date').innerText = new Date(data.scanDate).toLocaleString('ro-RO');
+
+            // CPU
+            document.getElementById('cpu-name').innerText = data.cpu.name;
+            document.getElementById('cpu-load').innerText = `${data.cpu.loadPercentage}%`;
+            document.getElementById('cpu-load-bar').style.width = `${data.cpu.loadPercentage}%`;
+            document.getElementById('cpu-cores').innerText = `${data.cpu.cores} Fizice / ${data.cpu.logicalProcessors} Logice`;
+            document.getElementById('cpu-clock').innerText = `${data.cpu.maxClockSpeedMhz} MHz`;
+            document.getElementById('cpu-l3').innerText = `${data.cpu.l3CacheMb} MB`;
+            document.getElementById('cpu-sc').innerText = data.cpu.singlCoreScore;
+            document.getElementById('cpu-mc').innerText = data.cpu.multiCoreScore;
+            document.getElementById('cpu-tier').innerText = data.cpu.performanceTier;
+            document.getElementById('cpu-status').innerText = data.cpu.status;
+            document.getElementById('cpu-status-badge').innerHTML = getBadgeHtml(data.cpu.isWorkingOk);
+
+            // RAM
+            document.getElementById('ram-usage-text').innerText = `${data.ram.usagePercentage}%`;
+            document.getElementById('ram-usage-bar').style.width = `${data.ram.usagePercentage}%`;
+            document.getElementById('ram-total').innerText = `${data.ram.totalGb} GB`;
+            document.getElementById('ram-used').innerText = `${data.ram.usedGb} GB`;
+            document.getElementById('ram-free').innerText = `${data.ram.freeGb} GB`;
+            document.getElementById('ram-health-status').innerText = data.ram.healthStatus;
+            document.getElementById('ram-modules-count').innerText = data.ram.totalModulesFound;
+            document.getElementById('ram-status-badge').innerHTML = getBadgeHtml(data.ram.isHealthy);
+
+            const ramModulesContainer = document.getElementById('ram-modules-container');
+            ramModulesContainer.innerHTML = data.ram.modules.map(mod => `
+                <div class="sub-block">
+                    <div class="sub-block-title">${mod.bankLabel} ${mod.manufacturer}</div>
+                    <div class="item"><span>Capacitate / Frecventa:</span><strong>${mod.capacityGb} GB @ ${mod.speedMhz} MHz</strong></div>
+                    <div class="item"><span>Stare Modul:</span><strong>${mod.status}</strong></div>
+                </div>
+            `).join('');
+
+            // DISKS
+            const disksContainer = document.getElementById('disks-container');
+            disksContainer.innerHTML = data.disks.map(disk => `
+                <div class="sub-block">
+                    <div class="sub-block-title" style="display:flex; justify-content:space-between;">
+                        <span>${disk.model} (${disk.sizeGb} GB)</span>
+                        ${getBadgeHtml(disk.isHealthy)}
+                    </div>
+                    <div class="item"><span>Interfata:</span><strong>${disk.interfaceType}</strong></div>
+                    <div class="item"><span>Sanatate:</span><strong>${disk.healthPercentage}% (${disk.smartStatus})</strong></div>
+                    <div class="item"><span>Recomandare:</span><strong style="color:${disk.predictFailure ? 'var(--danger)' : 'var(--text)'}">${disk.healthRecommendation}</strong></div>
+                </div>
+            `).join('');
+
+            // GPUS
+            const gpusContainer = document.getElementById('gpus-container');
+            gpusContainer.innerHTML = data.gpus.map(gpu => `
+                <div class="sub-block">
+                    <div class="sub-block-title" style="display:flex; justify-content:space-between;">
+                        <span>${gpu.name}</span>
+                        ${getBadgeHtml(gpu.isWorkingOk)}
+                    </div>
+                    <div class="item"><span>Versiune Driver:</span><strong>${gpu.driverVersion}</strong></div>
+                    <div class="item"><span>Stare:</span><strong>${gpu.status}</strong></div>
+                </div>
+            `).join('');
+
+            // MOTHERBOARD
+            document.getElementById('mb-vendor').innerText = data.motherboard.manufacturer;
+            document.getElementById('mb-product').innerText = data.motherboard.product;
+            document.getElementById('mb-serial').innerText = data.motherboard.serialNumber;
+            document.getElementById('mb-status').innerText = data.motherboard.status;
+            document.getElementById('mb-status-badge').innerHTML = getBadgeHtml(data.motherboard.isWorkingOk);
+
+            // BATTERY
+            const batContainer = document.getElementById('battery-content');
+            if (data.battery && data.battery.present) {
+                batContainer.innerHTML = `
+                    <div class="item"><span>Nume:</span><strong>${data.battery.name}</strong></div>
+                    <div class="item"><span>Nivel Incarcare:</span><strong>${data.battery.chargePercentage}%</strong></div>
+                    <div class="progress-bar"><div class="progress-fill" style="width:${data.battery.chargePercentage}%"></div></div>
+                    <div class="item"><span>Sanatate (Health):</span><strong>${data.battery.healthPercentage}%</strong></div>
+                    <div class="item"><span>Uzura (Wear):</span><strong>${data.battery.wearPercentage}%</strong></div>
+                    <div class="item"><span>Capacitate Proiectata:</span><strong>${data.battery.designCapacityMWh} mWh</strong></div>
+                    <div class="item"><span>Capacitate Maxima Actuala:</span><strong>${data.battery.fullChargeCapacityMwh} mWh</strong></div>
+                    <div class="item"><span>Stare Baterie:</span><strong>${data.battery.status}</strong></div>
+                `;
+            } else {
+                batContainer.innerHTML = `<div class="item"><span>Baterie:</span><strong>Nu a fost detectata (Sistem Desktop / PC)</strong></div>`;
+            }
+
+            // NETWORK
+            document.getElementById('wifi-name').innerText = data.network.wifi.found ? data.network.wifi.name : 'Niciun adaptor Wi-Fi detectat';
+            document.getElementById('wifi-tech').innerText = data.network.wifi.technology;
+            document.getElementById('wifi-status').innerText = data.network.wifi.status;
+
+            document.getElementById('bt-name').innerText = data.network.bluetooth.found ? data.network.bluetooth.name : 'Niciun modul Bluetooth detectat';
+            document.getElementById('bt-tech').innerText = data.network.bluetooth.technology;
+            document.getElementById('bt-status').innerText = data.network.bluetooth.status;
+
+            // FANS
+            const fansContainer = document.getElementById('fans-container');
+            fansContainer.innerHTML = data.fans.map(fan => `
+                <div class="sub-block">
+                    <div class="sub-block-title" style="display:flex; justify-content:space-between;">
+                        <span>${fan.name}</span>
+                        ${getBadgeHtml(fan.isWorkingOk)}
+                    </div>
+                    <div class="item"><span>Stare Răcire:</span><strong>${fan.status}</strong></div>
+                </div>
+            `).join('');
+
+            // BIOS & CMOS
+            document.getElementById('bios-vendor').innerText = data.cmos.biosManufacturer;
+            document.getElementById('bios-ver').innerText = data.cmos.biosversion;
+            document.getElementById('cmos-status').innerText = data.cmos.status;
+            document.getElementById('cmos-bat-status').innerText = data.cmos.batteryStatus;
+        }
+
+        function getBadgeHtml(isOk) {
+            return isOk 
+                ? `<span class="badge badge-ok">OK</span>`
+                : `<span class="badge badge-err">PROBLEMA</span>`;
+        }
+
+        // Încărcare automată la deschiderea paginii
+        loadDiagnostics();
+    </script>
+</body>
+</html>

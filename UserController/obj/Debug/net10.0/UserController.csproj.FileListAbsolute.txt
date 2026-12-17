@@ -39,3 +39,6 @@ C:\Users\mihai\Desktop\Health_Hardware\UserController\UserController\obj\Debug\n
 C:\Users\mihai\Desktop\Health_Hardware\UserController\UserController\obj\Debug\net10.0\UserController.pdb
 C:\Users\mihai\Desktop\Health_Hardware\UserController\UserController\obj\Debug\net10.0\UserController.genruntimeconfig.cache
 C:\Users\mihai\Desktop\Health_Hardware\UserController\UserController\obj\Debug\net10.0\ref\UserController.dll
+C:\Users\mihai\Desktop\Health_Hardware\UserController\UserController\bin\Debug\net10.0\UserController.staticwebassets.runtime.json
+C:\Users\mihai\Desktop\Health_Hardware\UserController\UserController\bin\Debug\net10.0\Npgsql.dll
+C:\Users\mihai\Desktop\Health_Hardware\UserController\UserController\obj\Debug\net10.0\compressed\gs69upgu5h-{0}-z232vtmu1v-z232vtmu1v.gz

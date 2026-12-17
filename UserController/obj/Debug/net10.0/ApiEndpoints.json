@@ -1,5 +1,71 @@
 [
   {
+    "ContainingType": "UserController.Controllers.DiagnosticController",
+    "Method": "GetReport",
+    "RelativePath": "api/Diagnostic",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "UserController.HardwareReport",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "UserController.Controllers.DiagnosticController",
+    "Method": "GetCustomReport",
+    "RelativePath": "api/Diagnostic",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "config",
+        "Type": "UserController.DiagnosticConfig",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "UserController.HardwareReport",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "UserController.Controllers.DiagnosticController",
+    "Method": "GetAllReports",
+    "RelativePath": "api/Diagnostic/all",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[UserController.HardwareReport, UserController, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
     "ContainingType": "UserController.Controllers.DiagnosticsController",
     "Method": "GetReport",
     "RelativePath": "api/Diagnostics",

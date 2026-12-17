@@ -5,6 +5,119 @@
     "version": "1.0"
   },
   "paths": {
+    "/api/Diagnostic": {
+      "get": {
+        "tags": [
+          "Diagnostic"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/HardwareReport"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HardwareReport"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HardwareReport"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Diagnostic"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DiagnosticConfig"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DiagnosticConfig"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/DiagnosticConfig"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/HardwareReport"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HardwareReport"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HardwareReport"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Diagnostic/all": {
+      "get": {
+        "tags": [
+          "Diagnostic"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HardwareReport"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HardwareReport"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HardwareReport"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/Diagnostics": {
       "get": {
         "tags": [
@@ -179,6 +292,49 @@
             "nullable": true
           },
           "isWorkingOk": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "DiagnosticConfig": {
+        "type": "object",
+        "properties": {
+          "benchmarkDurationMs": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "checkGpu": {
+            "type": "boolean"
+          },
+          "checkRam": {
+            "type": "boolean"
+          },
+          "checkDisks": {
+            "type": "boolean"
+          },
+          "runCpuBenchmark": {
+            "type": "boolean"
+          },
+          "checkMotherboard": {
+            "type": "boolean"
+          },
+          "checkFans": {
+            "type": "boolean"
+          },
+          "checkNetwork": {
+            "type": "boolean"
+          },
+          "checkBattery": {
+            "type": "boolean"
+          },
+          "checkCmos": {
+            "type": "boolean"
+          },
+          "checkBios": {
+            "type": "boolean"
+          },
+          "checkCpu": {
             "type": "boolean"
           }
         },
@@ -467,6 +623,9 @@
     }
   },
   "tags": [
+    {
+      "name": "Diagnostic"
+    },
     {
       "name": "Diagnostics"
     },
